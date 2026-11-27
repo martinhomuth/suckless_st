@@ -43,9 +43,10 @@
 #define ISCONTROLC1(c)		(BETWEEN(c, 0x80, 0x9f))
 #define ISCONTROL(c)		(ISCONTROLC0(c) || ISCONTROLC1(c))
 #define ISDELIM(u)		(u && wcschr(worddelimiters, u))
-#define TLINE(y)		((y) < term.scr ? term.hist[((y) + term.histi - \
-				 term.scr + HISTSIZE + 1) % HISTSIZE] : \
-				 term.line[(y) - term.scr])
+#define BLINE(y)		((y) < 0 ? \
+				 term.hist[((y) + term.histi + HISTSIZE + 1) % HISTSIZE] : \
+				 term.line[(y)])
+#define TLINE(y)		BLINE((y) - term.scr)
 #define TLINE_HIST(y)		((y) <= HISTSIZE-term.row+2 ? term.hist[(y)] : \
 				 term.line[(y-HISTSIZE+term.row-3)])
 
